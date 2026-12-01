@@ -10270,6 +10270,10 @@ body.soundroom-on .intro h1 span {
   visibility: hidden;
 }
 
+.case-dialog .pr-drawback-interaction {
+  border-top: 0;
+}
+
 .case-dialog .pr-story-analysis {
   display: none;
 }
