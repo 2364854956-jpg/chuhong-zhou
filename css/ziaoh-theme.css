@@ -10278,6 +10278,13 @@ body.soundroom-on .intro h1 span {
   display: none;
 }
 
+.case-dialog .pr-sico-story .pr-story-aside,
+.case-dialog .pr-github-visual-link,
+.case-dialog .pr-update-deck-kicker,
+.case-dialog .pr-update-deck-meta {
+  display: none;
+}
+
 @media (max-width: 820px) {
   .case-dialog .pr-story-heading,
   .case-dialog .pr-copilot-chapter-heading,
