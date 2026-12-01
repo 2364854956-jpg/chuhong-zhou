@@ -10017,8 +10017,9 @@ body.soundroom-on .intro h1 span {
 .case-dialog .pr-overview-lede {
   color: var(--case-body-ink) !important;
   font-family: var(--serif) !important;
-  font-size: 22px !important;
-  line-height: 1.35 !important;
+  font-size: 17px !important;
+  line-height: 1.55 !important;
+  letter-spacing: -0.01em;
 }
 
 .case-dialog .pr-overview-copy .pr-overview-en {
