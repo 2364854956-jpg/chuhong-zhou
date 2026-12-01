@@ -10031,9 +10031,8 @@ body.soundroom-on .intro h1 span {
   font-weight: 400;
   line-height: 1.55;
   letter-spacing: -0.01em;
-  text-align: justify;
+  text-align: left;
   text-align-last: left;
-  text-justify: inter-ideograph;
 }
 
 .case-dialog .pr-system-intro > p:not(.pr-system-lede) {
@@ -10044,9 +10043,8 @@ body.soundroom-on .intro h1 span {
   font-size: 17px;
   line-height: 1.55;
   letter-spacing: -0.01em;
-  text-align: justify;
+  text-align: left;
   text-align-last: left;
-  text-justify: inter-ideograph;
 }
 
 .case-dialog .pr-system-grid {
@@ -10058,6 +10056,10 @@ body.soundroom-on .intro h1 span {
 .case-dialog .pr-system-hover {
   grid-column: 1 / -1;
   width: 100%;
+}
+
+.case-dialog .pr-system-intro {
+  max-width: 940px;
 }
 
 .case-dialog .pr-analysis-card .pr-card-heading > span {
@@ -10293,6 +10295,15 @@ body.soundroom-on .intro h1 span {
 .case-dialog .pr-github-visual-link,
 .case-dialog .pr-update-deck-kicker,
 .case-dialog .pr-update-deck-meta {
+  display: none;
+}
+
+.case-dialog .pr-story-kicker,
+.case-dialog .pr-final-heading > div > span,
+.case-dialog .pr-logo-kicker,
+.case-dialog .pr-login-kicker,
+.case-dialog .pr-github-visual-kicker,
+.case-dialog .pr-foundations-heading > div > span {
   display: none;
 }
 
