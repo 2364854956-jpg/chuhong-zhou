@@ -354,6 +354,8 @@ const initSicoGlobeFallback = () => {
   const fallbackImage = sicoGlobeViewport.querySelector("[data-globe-fallback]");
   const avatarLayer = sicoGlobeViewport.querySelector("[data-globe-avatar-layer]");
   if (!fallbackImage || !avatarLayer) return;
+  sicoGlobeViewport.querySelector("canvas")?.remove();
+  avatarLayer.replaceChildren();
   fallbackImage.hidden = false;
 
   const markers = [
@@ -428,6 +430,10 @@ const initSicoGlobeFallback = () => {
 
 const initSicoGlobe = () => {
   if (sicoGlobeInitialized || !sicoGlobeStage || !sicoGlobeViewport) {
+    return;
+  }
+  if (window.location.protocol === "file:") {
+    initSicoGlobeFallback();
     return;
   }
   if (!window.THREE) {
@@ -574,6 +580,7 @@ const initSicoGlobe = () => {
   const handleTextureError = () => {
     renderer.domElement.remove();
     fallbackImage.hidden = false;
+    initSicoGlobeFallback();
   };
   const handleTextureLoad = () => {
     loadedImages += 1;
