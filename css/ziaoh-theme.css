@@ -10070,12 +10070,21 @@ body.soundroom-on .intro h1 span {
 }
 
 .case-dialog .pr-overview-copy .pr-overview-en {
+  width: 100%;
+  max-width: 520px;
+  margin-top: 18px;
+  padding-top: 0;
   border-top: 0;
   color: var(--case-label-gray);
   font-family: var(--sans);
   font-size: 12.5px;
   line-height: 1.65;
   letter-spacing: 0;
+}
+
+.case-dialog .pr-overview-copy > p {
+  width: 100%;
+  max-width: 520px;
 }
 
 .case-dialog .pr-sico-story > .pr-story-block + .pr-story-block {
@@ -10092,9 +10101,17 @@ body.soundroom-on .intro h1 span {
   letter-spacing: -0.01em;
 }
 
-.case-dialog .pr-story-drawbacks .pr-story-heading h3,
-.case-dialog .pr-story-drawbacks .pr-story-heading h3 span {
+.case-dialog .pr-story-drawbacks .pr-story-heading h3 {
   color: var(--case-title-blue);
+}
+
+.case-dialog .pr-story-drawbacks .pr-story-heading h3 span {
+  color: var(--case-label-gray);
+}
+
+.case-dialog .pr-drawback-title {
+  font-size: 17px;
+  line-height: 1.55;
 }
 
 .case-dialog .pr-drawback-item:hover .pr-drawback-title,
