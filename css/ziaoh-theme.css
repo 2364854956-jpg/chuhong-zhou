@@ -9876,3 +9876,230 @@ body.soundroom-on .intro h1 span {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Case-study editorial hierarchy matched to the ziaoh.com project detail. */
+.case-dialog {
+  --case-title-blue: #2a3a8a;
+  --case-body-ink: #3a3a3a;
+  --case-label-gray: #9a9a9a;
+}
+
+.case-dialog .pr-story-kicker,
+.case-dialog .pr-copilot-chapter-heading > div > span,
+.case-dialog .pr-copilot-optimization-heading > div > span,
+.case-dialog .pr-final-heading > div > span,
+.case-dialog .pr-logo-kicker,
+.case-dialog .pr-login-kicker,
+.case-dialog .pr-github-visual-kicker,
+.case-dialog .pr-update-deck-kicker,
+.case-dialog .pr-foundations-heading > div > span {
+  margin-bottom: 8px;
+  color: var(--case-label-gray);
+  font-family: var(--sans);
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.case-dialog .pr-story-heading h3,
+.case-dialog .pr-copilot-optimization-heading h4,
+.case-dialog .pr-copilot-chapter-heading h4,
+.case-dialog .pr-final-heading h4,
+.case-dialog .pr-logo-heading h4,
+.case-dialog .pr-login-heading h4,
+.case-dialog .pr-github-visual-heading h4,
+.case-dialog .pr-update-deck-heading h4,
+.case-dialog .pr-foundations-heading h4 {
+  color: var(--case-title-blue);
+  font-family: var(--serif);
+  font-size: clamp(32px, 3.8vw, 44px);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+
+.case-dialog .pr-story-heading h3 span,
+.case-dialog .pr-copilot-chapter-heading h4 small,
+.case-dialog .pr-copilot-optimization-heading h4 small,
+.case-dialog .pr-final-heading h4 small,
+.case-dialog .pr-logo-heading h4 small,
+.case-dialog .pr-login-heading h4 small,
+.case-dialog .pr-github-visual-heading h4 small,
+.case-dialog .pr-update-deck-heading h4 small {
+  margin-left: 8px;
+  color: var(--case-label-gray);
+  font-family: var(--sans);
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0.03em;
+}
+
+.case-dialog .pr-story-heading,
+.case-dialog .pr-copilot-chapter-heading,
+.case-dialog .pr-copilot-optimization-heading,
+.case-dialog .pr-final-heading,
+.case-dialog .pr-logo-heading,
+.case-dialog .pr-login-heading,
+.case-dialog .pr-github-visual-heading,
+.case-dialog .pr-update-deck-heading,
+.case-dialog .pr-foundations-heading {
+  align-items: flex-start;
+  gap: 40px;
+  margin-bottom: 36px;
+}
+
+.case-dialog .pr-story-block {
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+
+.case-dialog .pr-copilot-chapter {
+  padding-top: 40px;
+  padding-bottom: 56px;
+}
+
+.case-dialog .pr-card-heading h4,
+.case-dialog .pr-drawback-title,
+.case-dialog .pr-feedback-title,
+.case-dialog .pr-copilot-pair-heading h5,
+.case-dialog .pr-copilot-analysis-title h4,
+.case-dialog .pr-copilot-principles h5,
+.case-dialog .pr-copilot-ui-analysis-notes h5,
+.case-dialog .pr-copilot-work-showcase-intro h5,
+.case-dialog .pr-section h4 {
+  color: var(--case-title-blue);
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.case-dialog .pr-section h4 {
+  font-size: 28px;
+}
+
+.case-dialog .pr-copilot-pair-heading h5 small,
+.case-dialog .pr-copilot-analysis-title h4 small,
+.case-dialog .pr-copilot-work-showcase-intro h5 small {
+  color: var(--case-label-gray);
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+}
+
+.case-dialog .pr-overview-copy > p,
+.case-dialog .pr-feedback-detail p,
+.case-dialog .pr-drawback-copy p,
+.case-dialog .pr-drawback-response p,
+.case-dialog .pr-copilot-overview-copy > p,
+.case-dialog .pr-copilot-advisor-copy > p,
+.case-dialog .pr-copilot-analysis-heading > p,
+.case-dialog .pr-copilot-principles p,
+.case-dialog .pr-copilot-ui-analysis-notes p,
+.case-dialog .pr-copilot-ui-analysis-notes li,
+.case-dialog .pr-copilot-work-showcase-intro p,
+.case-dialog .pr-section p {
+  color: var(--case-body-ink);
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+}
+
+.case-dialog .pr-overview-lede {
+  color: var(--case-body-ink) !important;
+  font-family: var(--serif) !important;
+  font-size: 22px !important;
+  line-height: 1.35 !important;
+}
+
+.case-dialog .pr-overview-copy .pr-overview-en {
+  color: var(--case-label-gray);
+  font-family: var(--sans);
+  font-size: 12.5px;
+  line-height: 1.65;
+  letter-spacing: 0;
+}
+
+.case-dialog .pr-story-aside,
+.case-dialog .pr-copilot-chapter-heading > p {
+  color: var(--case-body-ink);
+  font-family: var(--serif);
+  font-size: 17px;
+  font-style: normal;
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+}
+
+.case-dialog .pr-story-drawbacks .pr-story-heading h3,
+.case-dialog .pr-story-drawbacks .pr-story-heading h3 span {
+  color: var(--case-title-blue);
+}
+
+.case-dialog .pr-drawback-item:hover .pr-drawback-title,
+.case-dialog .pr-drawback-item:has(.pr-drawback-toggle:focus-visible) .pr-drawback-title,
+.case-dialog .pr-drawback-item.is-open .pr-drawback-title {
+  color: var(--case-title-blue);
+}
+
+@media (max-width: 820px) {
+  .case-dialog .pr-story-heading,
+  .case-dialog .pr-copilot-chapter-heading,
+  .case-dialog .pr-copilot-optimization-heading,
+  .case-dialog .pr-final-heading,
+  .case-dialog .pr-logo-heading,
+  .case-dialog .pr-login-heading,
+  .case-dialog .pr-github-visual-heading,
+  .case-dialog .pr-update-deck-heading,
+  .case-dialog .pr-foundations-heading {
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  .case-dialog .pr-story-heading h3,
+  .case-dialog .pr-copilot-optimization-heading h4,
+  .case-dialog .pr-copilot-chapter-heading h4,
+  .case-dialog .pr-final-heading h4,
+  .case-dialog .pr-logo-heading h4,
+  .case-dialog .pr-login-heading h4,
+  .case-dialog .pr-github-visual-heading h4,
+  .case-dialog .pr-update-deck-heading h4,
+  .case-dialog .pr-foundations-heading h4 {
+    font-size: 32px;
+    line-height: 1.05;
+  }
+
+  .case-dialog .pr-story-block {
+    padding-top: 28px;
+    padding-bottom: 28px;
+  }
+
+  .case-dialog .pr-copilot-chapter {
+    padding-top: 28px;
+    padding-bottom: 36px;
+  }
+
+  .case-dialog .pr-overview-copy > p,
+  .case-dialog .pr-drawback-copy p,
+  .case-dialog .pr-drawback-response p,
+  .case-dialog .pr-copilot-overview-copy > p,
+  .case-dialog .pr-copilot-advisor-copy > p,
+  .case-dialog .pr-copilot-analysis-heading > p,
+  .case-dialog .pr-copilot-principles p,
+  .case-dialog .pr-copilot-ui-analysis-notes p,
+  .case-dialog .pr-copilot-ui-analysis-notes li,
+  .case-dialog .pr-copilot-work-showcase-intro p,
+  .case-dialog .pr-section p {
+    font-size: 17px;
+    line-height: 1.55;
+  }
+}
