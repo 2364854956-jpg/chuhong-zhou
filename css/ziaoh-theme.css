@@ -10270,6 +10270,10 @@ body.soundroom-on .intro h1 span {
   visibility: hidden;
 }
 
+.case-dialog .pr-story-analysis {
+  display: none;
+}
+
 @media (max-width: 820px) {
   .case-dialog .pr-story-heading,
   .case-dialog .pr-copilot-chapter-heading,
