@@ -9788,3 +9788,91 @@ body.soundroom-on .intro h1 span {
     font-size: 9px;
   }
 }
+
+/* Landing typography matched to ziaoh.com while retaining this portfolio's copy. */
+.intro {
+  margin: -24px 0 64px;
+  color: #7e7e7e;
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.intro h1 {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  color: #7e7e7e;
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0;
+  text-wrap: pretty;
+}
+
+.intro h1 span {
+  display: block;
+  max-width: none;
+  margin-top: 0;
+  color: #7e7e7e;
+  font-size: inherit;
+  line-height: inherit;
+  letter-spacing: 0;
+}
+
+.intro-role {
+  margin-top: 16px;
+  color: #a8a8a8;
+  font-family: var(--serif);
+  font-size: 16px;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+}
+
+.tracks-heading h2 {
+  color: #7e7e7e;
+  font-family: var(--serif);
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.tracks-heading h2 sup {
+  top: -0.3em;
+  margin-left: 5px;
+  color: #a8a8a8;
+  font-family: var(--serif);
+  font-size: 12px;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+}
+
+.track-title strong {
+  color: #8a8a8a;
+  font-family: var(--serif);
+  font-size: 17px;
+  font-weight: 400;
+  line-height: normal;
+  letter-spacing: 0;
+}
+
+.track-tags > span {
+  border-color: #bdbdbd;
+  color: #8a8a8a;
+  font-size: 11px;
+  line-height: normal;
+  letter-spacing: 0.02em;
+  background: transparent;
+}
+
+@media (max-width: 480px) {
+  .track-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
