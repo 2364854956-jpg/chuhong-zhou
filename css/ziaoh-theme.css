@@ -10024,7 +10024,7 @@ body.soundroom-on .intro h1 span {
 
 .case-dialog .pr-system-lede {
   width: 100%;
-  max-width: 440px;
+  max-width: none;
   color: var(--case-title-blue);
   font-family: var(--serif);
   font-size: 17px;
@@ -10038,7 +10038,7 @@ body.soundroom-on .intro h1 span {
 
 .case-dialog .pr-system-intro > p:not(.pr-system-lede) {
   width: 100%;
-  max-width: 440px;
+  max-width: none;
   color: var(--case-body-ink);
   font-family: var(--serif);
   font-size: 17px;
@@ -10047,6 +10047,17 @@ body.soundroom-on .intro h1 span {
   text-align: justify;
   text-align-last: left;
   text-justify: inter-ideograph;
+}
+
+.case-dialog .pr-system-grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px;
+}
+
+.case-dialog .pr-system-intro,
+.case-dialog .pr-system-hover {
+  grid-column: 1 / -1;
+  width: 100%;
 }
 
 .case-dialog .pr-analysis-card .pr-card-heading > span {
