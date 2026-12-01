@@ -10303,7 +10303,9 @@ body.soundroom-on .intro h1 span {
 .case-dialog .pr-logo-kicker,
 .case-dialog .pr-login-kicker,
 .case-dialog .pr-github-visual-kicker,
-.case-dialog .pr-foundations-heading > div > span {
+.case-dialog .pr-foundations-heading > div > span,
+.case-dialog .pr-system-step > span,
+.case-dialog .pr-copilot-pair-heading > span {
   display: none;
 }
 
