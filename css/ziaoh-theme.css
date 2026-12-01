@@ -10070,11 +10070,16 @@ body.soundroom-on .intro h1 span {
 }
 
 .case-dialog .pr-overview-copy .pr-overview-en {
+  border-top: 0;
   color: var(--case-label-gray);
   font-family: var(--sans);
   font-size: 12.5px;
   line-height: 1.65;
   letter-spacing: 0;
+}
+
+.case-dialog .pr-sico-story > .pr-story-block + .pr-story-block {
+  border-top: 0;
 }
 
 .case-dialog .pr-story-aside,
