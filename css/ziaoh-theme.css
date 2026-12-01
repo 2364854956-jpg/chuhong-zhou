@@ -10240,6 +10240,32 @@ body.soundroom-on .intro h1 span {
   display: none;
 }
 
+.case-dialog .pr-globe-viewport.is-fallback {
+  cursor: grab;
+}
+
+.case-dialog .pr-globe-viewport.is-fallback.is-dragging {
+  cursor: grabbing;
+}
+
+.case-dialog .pr-globe-viewport.is-fallback .pr-globe-fallback,
+.case-dialog .pr-globe-viewport.is-fallback .pr-globe-avatar-layer {
+  transform: translate3d(
+      var(--globe-fallback-x, 0px),
+      var(--globe-fallback-y, 0px),
+      0
+    )
+    scale(var(--globe-fallback-scale, 1));
+  transform-origin: center;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.case-dialog .pr-globe-viewport.is-fallback.is-dragging .pr-globe-fallback,
+.case-dialog .pr-globe-viewport.is-fallback.is-dragging .pr-globe-avatar-layer {
+  transition: none;
+}
+
 .case-dialog .pr-drawback-hint {
   visibility: hidden;
 }

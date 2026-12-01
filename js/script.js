@@ -196,6 +196,7 @@ const audienceCards = [...dialog.querySelectorAll(".pr-audience-card")];
 const sicoAudienceSection = dialog.querySelector(".pr-story-audience");
 const sicoDrawbacksSection = dialog.querySelector(".pr-story-drawbacks");
 let sicoGlobeInitialized = false;
+let sicoGlobeFallbackInitialized = false;
 
 if (sicoAudienceSection && sicoDrawbacksSection) {
   sicoDrawbacksSection.insertAdjacentElement("afterend", sicoAudienceSection);
@@ -345,8 +346,92 @@ const latLngToVector3 = (latitude, longitude, radius = 1.018) => {
   );
 };
 
+const initSicoGlobeFallback = () => {
+  if (!sicoGlobeViewport || sicoGlobeFallbackInitialized) return;
+  sicoGlobeFallbackInitialized = true;
+  sicoGlobeViewport.classList.add("is-fallback");
+
+  const fallbackImage = sicoGlobeViewport.querySelector("[data-globe-fallback]");
+  const avatarLayer = sicoGlobeViewport.querySelector("[data-globe-avatar-layer]");
+  if (!fallbackImage || !avatarLayer) return;
+  fallbackImage.hidden = false;
+
+  const markers = [
+    { left: "29%", top: "38%", src: "./assets/globe/avatar-1.webp", label: "New York" },
+    { left: "48%", top: "67%", src: "./assets/globe/avatar-8.webp", label: "Rio de Janeiro" },
+    { left: "53%", top: "31%", src: "./assets/globe/avatar-2.webp", label: "London" },
+    { left: "72%", top: "46%", src: "./assets/globe/avatar-6.webp", label: "New Delhi" },
+    { left: "82%", top: "38%", src: "./assets/globe/avatar-3.webp", label: "Tokyo" },
+    { left: "78%", top: "73%", src: "./assets/globe/avatar-4.webp", label: "Sydney" },
+  ];
+  const avatars = markers.map((data) => {
+    const avatar = document.createElement("button");
+    avatar.type = "button";
+    avatar.className = "pr-globe-avatar";
+    avatar.setAttribute("aria-label", `${data.label}, online`);
+    avatar.setAttribute("aria-pressed", "false");
+    avatar.style.left = data.left;
+    avatar.style.top = data.top;
+    avatar.style.opacity = "1";
+    avatar.style.pointerEvents = "auto";
+    avatar.innerHTML = `
+      <span class="pr-globe-avatar-frame">
+        <img src="${data.src}" alt="" width="30" height="30" />
+        <span class="pr-globe-avatar-online" aria-hidden="true"></span>
+      </span>
+    `;
+    avatar.addEventListener("pointerdown", (event) => event.stopPropagation());
+    avatar.addEventListener("click", (event) => {
+      event.stopPropagation();
+      const isActive = !avatar.classList.contains("is-active");
+      avatars.forEach((item) => {
+        item.classList.remove("is-active");
+        item.setAttribute("aria-pressed", "false");
+      });
+      avatar.classList.toggle("is-active", isActive);
+      avatar.setAttribute("aria-pressed", String(isActive));
+    });
+    avatarLayer.appendChild(avatar);
+    return avatar;
+  });
+
+  let drag = null;
+  const finishDrag = (event) => {
+    if (!drag) return;
+    drag = null;
+    sicoGlobeViewport.classList.remove("is-dragging");
+    sicoGlobeViewport.style.setProperty("--globe-fallback-x", "0px");
+    sicoGlobeViewport.style.setProperty("--globe-fallback-y", "0px");
+    sicoGlobeViewport.style.setProperty("--globe-fallback-scale", "1");
+    if (event && sicoGlobeViewport.hasPointerCapture(event.pointerId)) {
+      sicoGlobeViewport.releasePointerCapture(event.pointerId);
+    }
+  };
+
+  sicoGlobeViewport.addEventListener("pointerdown", (event) => {
+    if (event.button !== 0) return;
+    drag = { x: event.clientX, y: event.clientY };
+    sicoGlobeViewport.classList.add("is-dragging");
+    sicoGlobeViewport.setPointerCapture(event.pointerId);
+  });
+  sicoGlobeViewport.addEventListener("pointermove", (event) => {
+    if (!drag) return;
+    const x = Math.max(-18, Math.min(18, (event.clientX - drag.x) * 0.12));
+    const y = Math.max(-12, Math.min(12, (event.clientY - drag.y) * 0.09));
+    sicoGlobeViewport.style.setProperty("--globe-fallback-x", `${x.toFixed(1)}px`);
+    sicoGlobeViewport.style.setProperty("--globe-fallback-y", `${y.toFixed(1)}px`);
+    sicoGlobeViewport.style.setProperty("--globe-fallback-scale", "1.012");
+  });
+  sicoGlobeViewport.addEventListener("pointerup", finishDrag);
+  sicoGlobeViewport.addEventListener("pointercancel", finishDrag);
+};
+
 const initSicoGlobe = () => {
-  if (sicoGlobeInitialized || !sicoGlobeStage || !sicoGlobeViewport || !window.THREE) {
+  if (sicoGlobeInitialized || !sicoGlobeStage || !sicoGlobeViewport) {
+    return;
+  }
+  if (!window.THREE) {
+    initSicoGlobeFallback();
     return;
   }
 
@@ -358,6 +443,7 @@ const initSicoGlobe = () => {
       powerPreference: "high-performance",
     });
   } catch {
+    initSicoGlobeFallback();
     return;
   }
 
@@ -794,8 +880,7 @@ const openProject = (key, options = {}) => {
         });
       })
       .catch(() => {
-        const fallback = sicoGlobeViewport?.querySelector("[data-globe-fallback]");
-        if (fallback) fallback.hidden = false;
+        initSicoGlobeFallback();
       });
     observeSicoMacbook();
   }
