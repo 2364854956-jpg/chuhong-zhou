@@ -10195,6 +10195,15 @@ body.soundroom-on .intro h1 span {
   opacity: 0.48;
 }
 
+.case-dialog .pr-compare-list {
+  column-gap: 28px;
+  row-gap: 56px;
+}
+
+.case-dialog .pr-compare-caption {
+  padding-top: 18px;
+}
+
 @media (max-width: 820px) {
   .case-dialog .pr-story-heading,
   .case-dialog .pr-copilot-chapter-heading,
@@ -10269,5 +10278,9 @@ body.soundroom-on .intro h1 span {
     min-height: 0;
     padding: 18px 16px 20px;
     border-radius: 16px;
+  }
+
+  .case-dialog .pr-compare-list {
+    row-gap: 36px;
   }
 }
