@@ -10231,6 +10231,10 @@ body.soundroom-on .intro h1 span {
   }
 }
 
+.case-dialog .pr-copilot-card-story .pr-copilot-card-ribbon figcaption {
+  display: none;
+}
+
 @media (max-width: 820px) {
   .case-dialog .pr-story-heading,
   .case-dialog .pr-copilot-chapter-heading,
