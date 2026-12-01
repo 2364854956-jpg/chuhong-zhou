@@ -10235,6 +10235,15 @@ body.soundroom-on .intro h1 span {
   display: none;
 }
 
+.case-dialog .pr-globe-hint,
+.case-dialog .pr-story-analysis .pr-story-aside {
+  display: none;
+}
+
+.case-dialog .pr-drawback-hint {
+  visibility: hidden;
+}
+
 @media (max-width: 820px) {
   .case-dialog .pr-story-heading,
   .case-dialog .pr-copilot-chapter-heading,
