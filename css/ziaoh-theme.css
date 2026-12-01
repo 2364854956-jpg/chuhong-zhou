@@ -10023,20 +10023,30 @@ body.soundroom-on .intro h1 span {
 }
 
 .case-dialog .pr-system-lede {
+  width: 100%;
+  max-width: 440px;
   color: var(--case-title-blue);
   font-family: var(--serif);
   font-size: 17px;
   font-weight: 400;
   line-height: 1.55;
   letter-spacing: -0.01em;
+  text-align: justify;
+  text-align-last: left;
+  text-justify: inter-ideograph;
 }
 
 .case-dialog .pr-system-intro > p:not(.pr-system-lede) {
+  width: 100%;
+  max-width: 440px;
   color: var(--case-body-ink);
   font-family: var(--serif);
   font-size: 17px;
   line-height: 1.55;
   letter-spacing: -0.01em;
+  text-align: justify;
+  text-align-last: left;
+  text-justify: inter-ideograph;
 }
 
 .case-dialog .pr-analysis-card .pr-card-heading > span {
@@ -10055,10 +10065,15 @@ body.soundroom-on .intro h1 span {
 .case-dialog .pr-system-step strong {
   color: var(--case-title-blue);
   font-family: var(--serif);
-  font-size: 22px;
+  font-size: 17px;
   font-weight: 400;
-  line-height: 1.2;
+  line-height: 1.55;
   letter-spacing: -0.01em;
+}
+
+.case-dialog .pr-hover-label {
+  font-size: 17px;
+  line-height: 1.55;
 }
 
 .case-dialog .pr-system-step p {
@@ -10241,7 +10256,7 @@ body.soundroom-on .intro h1 span {
   }
 
   .case-dialog .pr-system-step strong {
-    font-size: 20px;
+    font-size: 17px;
   }
 
   .case-dialog .pr-drawback-detail-inner {
