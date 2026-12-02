@@ -191,8 +191,8 @@ const sicoGlobeStage = dialog.querySelector("[data-globe-stage]");
 const sicoGlobeViewport = dialog.querySelector("[data-globe-viewport]");
 const questionStack = dialog.querySelector("[data-question-stack]");
 const questionBubbles = [...dialog.querySelectorAll(".pr-question-bubble")];
-const audienceGrid = dialog.querySelector("[data-audience-grid]");
-const audienceCards = [...dialog.querySelectorAll(".pr-audience-card")];
+const peopleCards = [...dialog.querySelectorAll("[data-people-card]")];
+const loginNarrative = dialog.querySelector("[data-login-narrative]");
 const sicoAudienceSection = dialog.querySelector(".pr-story-audience");
 const sicoCompetitorsSection = dialog.querySelector(".pr-story-competitors");
 let sicoGlobeInitialized = false;
@@ -938,150 +938,177 @@ if (questionStack && questionBubbles.length) {
   questionObserver.observe(questionStack);
 }
 
-if (audienceGrid && audienceCards.length) {
-  let dragState = null;
-  let suppressClick = false;
+if (peopleCards.length) {
+  const supportsHover = window.matchMedia("(hover: hover) and (pointer: fine)");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  const syncAudienceOrder = () => {
-    audienceCards.forEach((card) => {
-      card.setAttribute("aria-pressed", String(card === audienceGrid.firstElementChild));
-    });
-  };
+  peopleCards.forEach((card) => {
+    const front = card.querySelector(".pr-people-front");
+    const back = card.querySelector("[data-people-back]");
+    const close = card.querySelector("[data-people-close]");
+    const maxTilt = 9;
+    const swingStrength = 1;
+    const target = { x: 0, y: 0, light: 0, sway: 0 };
+    const current = { x: 0, y: 0, light: 0, sway: 0 };
+    const velocity = { x: 0, y: 0, light: 0, sway: 0 };
+    let lastPointerX = null;
+    let animationFrame = null;
+    let lastFrameTime = 0;
 
-  const moveAudienceToBack = (card) => {
-    audienceGrid.appendChild(card);
-    syncAudienceOrder();
-  };
-
-  const reinsertAudienceCard = (card, { startTransform, startOpacity, direction }) => {
-    card.classList.add("is-rejoining");
-    moveAudienceToBack(card);
-    audienceGrid.classList.remove("is-deck-moving", "is-deck-returning");
-    audienceGrid.classList.add("is-deck-settling");
-
-    const targetTransform = getComputedStyle(card).transform;
-    const targetMatrix = new DOMMatrix(targetTransform);
-    const arcMatrix = new DOMMatrix(targetTransform);
-    const distance = Math.max(1, Math.hypot(direction.x, direction.y));
-    arcMatrix.m41 += (direction.x / distance) * 112;
-    arcMatrix.m42 += (direction.y / distance) * 112;
-
-    const animation = card.animate(
-      [
-        { transform: startTransform, opacity: startOpacity, offset: 0 },
-        { transform: arcMatrix.toString(), opacity: 0.42, offset: 0.58 },
-        { transform: targetTransform, opacity: 1, offset: 1 },
-      ],
-      {
-        duration: 760,
-        easing: "cubic-bezier(0.2, 0.82, 0.2, 1)",
-        fill: "forwards",
-      }
-    );
-
-    let cleaned = false;
-    const cleanup = () => {
-      if (cleaned) return;
-      cleaned = true;
-      card.classList.remove("is-rejoining");
-      animation.cancel();
-      audienceGrid.classList.remove("is-deck-settling");
-      suppressClick = false;
+    const setFlipped = (flipped) => {
+      card.classList.toggle("is-flipped", flipped);
+      front.setAttribute("aria-expanded", String(flipped));
+      front.tabIndex = flipped ? -1 : 0;
+      back.setAttribute("aria-hidden", String(!flipped));
+      close.tabIndex = flipped ? 0 : -1;
     };
 
-    animation.addEventListener("finish", cleanup, { once: true });
-    window.setTimeout(() => {
-      if (card.classList.contains("is-rejoining")) cleanup();
-    }, 900);
-  };
+    const renderSpring = () => {
+      card.style.setProperty("--people-rx", `${(-current.y * maxTilt).toFixed(2)}deg`);
+      card.style.setProperty("--people-ry", `${(current.x * maxTilt).toFixed(2)}deg`);
+      card.style.setProperty("--people-px", `${((current.x + 1) * 50).toFixed(2)}%`);
+      card.style.setProperty("--people-py", `${((current.y + 1) * 50).toFixed(2)}%`);
+      card.style.setProperty("--people-light", String(current.light * 0.78));
+      card.style.setProperty("--people-sway", `${current.sway.toFixed(3)}deg`);
+    };
 
-  const finishAudienceDrag = (event, shouldAdvance) => {
-    if (!dragState || dragState.card !== event.currentTarget) return;
-    const { card, pointerId, moved, lastX, lastY } = dragState;
-    const startStyle = getComputedStyle(card);
-    const startTransform = startStyle.transform;
-    const startOpacity = Number.parseFloat(startStyle.opacity);
+    const startSpring = () => {
+      if (animationFrame !== null || reduceMotion) return;
+      lastFrameTime = 0;
 
-    if (card.hasPointerCapture(pointerId)) {
-      card.releasePointerCapture(pointerId);
-    }
-    card.classList.remove("is-dragging");
-    card.style.removeProperty("--drag-x");
-    card.style.removeProperty("--drag-y");
-    card.style.removeProperty("--drag-rotate");
-    card.style.removeProperty("--drag-opacity");
-    dragState = null;
+      const tick = (time) => {
+        const deltaTime = lastFrameTime
+          ? Math.min(2.5, (time - lastFrameTime) / 16.67)
+          : 1;
+        lastFrameTime = time;
+        let active = false;
 
-    if (!moved || !shouldAdvance) {
-      audienceGrid.classList.remove("is-deck-moving");
-      return;
-    }
+        for (const key of ["x", "y", "light", "sway"]) {
+          const distance = target[key] - current[key];
+          const stiffness = key === "sway" ? 0.092 : 0.17;
+          const damping = key === "sway" ? 0.835 : 0.74;
+          velocity[key] = (velocity[key] + distance * stiffness * deltaTime) * damping ** deltaTime;
+          current[key] += velocity[key] * deltaTime;
 
-    suppressClick = true;
-    reinsertAudienceCard(card, {
-      startTransform,
-      startOpacity,
-      direction: { x: lastX, y: lastY },
-    });
-  };
+          if (Math.abs(distance) > 0.002 || Math.abs(velocity[key]) > 0.002) {
+            active = true;
+          } else {
+            current[key] = target[key];
+            velocity[key] = 0;
+          }
+        }
 
-  syncAudienceOrder();
-  audienceCards.forEach((card) => {
-    card.addEventListener("pointerdown", (event) => {
-      if (event.pointerType === "mouse" && event.button !== 0) return;
-
-      if (card !== audienceGrid.firstElementChild) {
-        audienceGrid.insertBefore(card, audienceGrid.firstElementChild);
-        syncAudienceOrder();
-      }
-
-      dragState = {
-        card,
-        pointerId: event.pointerId,
-        startX: event.clientX,
-        startY: event.clientY,
-        moved: false,
-        lastX: 0,
-        lastY: 0,
+        renderSpring();
+        animationFrame = active ? window.requestAnimationFrame(tick) : null;
       };
-      audienceGrid.classList.add("is-deck-moving");
-      card.classList.add("is-dragging");
-      card.setPointerCapture(event.pointerId);
-      card.blur();
-      event.preventDefault();
+
+      animationFrame = window.requestAnimationFrame(tick);
+    };
+
+    const resetSpring = () => {
+      lastPointerX = null;
+      target.x = 0;
+      target.y = 0;
+      target.light = 0;
+      target.sway = 0;
+      startSpring();
+    };
+
+    const updatePointer = (event) => {
+      const rect = card.getBoundingClientRect();
+      const x = Math.max(-1, Math.min(1, ((event.clientX - rect.left) / rect.width) * 2 - 1));
+      const y = Math.max(-1, Math.min(1, ((event.clientY - rect.top) / rect.height) * 2 - 1));
+      const deltaX = lastPointerX === null
+        ? 0
+        : Math.max(-35, Math.min(35, event.clientX - lastPointerX));
+      lastPointerX = event.clientX;
+      velocity.sway = Math.max(-3.8, Math.min(3.8, velocity.sway + deltaX * 0.048 * swingStrength));
+      target.x = x;
+      target.y = y;
+      target.light = 1;
+      target.sway = x * 1.15 * swingStrength;
+    };
+
+    card.addEventListener("pointerenter", (event) => {
+      if (!supportsHover.matches || event.pointerType === "touch") return;
+      const rect = card.getBoundingClientRect();
+      velocity.sway += (event.clientX < rect.left + rect.width / 2 ? -1.5 : 1.5) * swingStrength;
+      updatePointer(event);
+      setFlipped(true);
+      startSpring();
+    });
+
+    card.addEventListener("pointerleave", (event) => {
+      if (!supportsHover.matches || event.pointerType === "touch") return;
+      resetSpring();
+      setFlipped(false);
+    });
+
+    front.addEventListener("click", () => {
+      velocity.sway += 1.1 * swingStrength;
+      setFlipped(true);
+      startSpring();
+    });
+    back.addEventListener("click", () => {
+      velocity.sway -= 1.1 * swingStrength;
+      setFlipped(false);
+      startSpring();
+      front.focus({ preventScroll: true });
+    });
+    close.addEventListener("click", (event) => {
+      event.stopPropagation();
+      velocity.sway -= 1.1 * swingStrength;
+      setFlipped(false);
+      startSpring();
+      front.focus({ preventScroll: true });
     });
 
     card.addEventListener("pointermove", (event) => {
-      if (!dragState || dragState.card !== card || dragState.pointerId !== event.pointerId) {
-        return;
-      }
+      if (reduceMotion || event.pointerType === "touch") return;
+      updatePointer(event);
+      startSpring();
+    });
+  });
+}
 
-      const deltaX = event.clientX - dragState.startX;
-      const deltaY = event.clientY - dragState.startY;
-      const distance = Math.hypot(deltaX, deltaY);
-      if (distance > 6) dragState.moved = true;
+if (loginNarrative) {
+  const narrativeItems = [...loginNarrative.querySelectorAll("[data-login-narrative-item]")];
+  const narrativeSteps = [...loginNarrative.querySelectorAll("[data-login-narrative-step]")];
+  const narrativeNav = loginNarrative.querySelector(".pr-login-narrative-nav");
 
-      const rotate = THREE.MathUtils.clamp(deltaX * 0.035, -10, 10);
-      const opacity = Math.max(0.38, 1 - distance / 520);
-      dragState.lastX = deltaX;
-      dragState.lastY = deltaY;
-      card.style.setProperty("--drag-x", `${deltaX.toFixed(1)}px`);
-      card.style.setProperty("--drag-y", `${deltaY.toFixed(1)}px`);
-      card.style.setProperty("--drag-rotate", `${rotate.toFixed(2)}deg`);
-      card.style.setProperty("--drag-opacity", opacity.toFixed(2));
+  const setActiveNarrative = (index, progress = index) => {
+    loginNarrative.dataset.active = String(index);
+    loginNarrative.style.setProperty(
+      "--narrative-progress",
+      `${Math.max(0, Math.min(1, progress)) * 100}%`
+    );
+
+    narrativeItems.forEach((item, itemIndex) => {
+      const active = itemIndex === index;
+      item.classList.toggle("is-active", active);
+      item.setAttribute("aria-hidden", String(!active));
     });
 
-    card.addEventListener("pointerup", (event) => finishAudienceDrag(event, true));
-    card.addEventListener("pointercancel", (event) => finishAudienceDrag(event, false));
-
-    card.addEventListener("click", (event) => {
-      if (suppressClick) {
-        event.preventDefault();
-        return;
-      }
-      if (event.detail !== 0 || card !== audienceGrid.firstElementChild) return;
-      moveAudienceToBack(card);
+    narrativeSteps.forEach((step, stepIndex) => {
+      const active = stepIndex === index;
+      step.classList.toggle("is-active", active);
+      step.setAttribute("aria-pressed", String(active));
     });
+  };
+
+  setActiveNarrative(0, 0);
+
+  narrativeSteps.forEach((step) => {
+    step.addEventListener("click", () => {
+      setActiveNarrative(Number(step.dataset.loginNarrativeStep));
+    });
+  });
+
+  loginNarrative.addEventListener("pointermove", (event) => {
+    if (event.pointerType === "touch") return;
+    const rect = narrativeNav.getBoundingClientRect();
+    const progress = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height));
+    setActiveNarrative(progress < 0.5 ? 0 : 1, progress);
   });
 }
 
