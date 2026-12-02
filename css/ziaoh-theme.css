@@ -10026,6 +10026,7 @@ body.soundroom-on .intro h1 span {
 .case-dialog .pr-overview-copy > p:not(.pr-overview-lede):not(.pr-overview-en) {
   width: 100%;
   max-width: 520px;
+  color: var(--case-label-gray);
   text-align: left;
   text-align-last: left;
   text-justify: auto;
