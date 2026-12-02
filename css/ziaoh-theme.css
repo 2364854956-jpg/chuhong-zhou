@@ -10020,6 +10020,19 @@ body.soundroom-on .intro h1 span {
   font-size: 17px !important;
   line-height: 1.55 !important;
   letter-spacing: -0.01em;
+  margin-bottom: 8px !important;
+}
+
+.case-dialog .pr-overview-copy > p:not(.pr-overview-lede):not(.pr-overview-en) {
+  width: 100%;
+  max-width: 520px;
+  text-align: justify;
+  text-align-last: left;
+  text-justify: inter-ideograph;
+}
+
+.case-dialog .pr-sico-story .pr-overview-en {
+  display: none;
 }
 
 .case-dialog .pr-system-lede {
