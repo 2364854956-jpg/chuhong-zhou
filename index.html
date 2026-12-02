@@ -22,8 +22,8 @@
     <link rel="preload" as="image" type="image/avif" href="./assets/covers/tal-education.avif" />
     <link rel="preload" as="image" type="image/avif" href="./assets/covers/zuoyebang.avif" />
     <link rel="stylesheet" href="./css/styles.css?v=20261120-feedback-deck-layout-2" />
-    <link rel="stylesheet" href="./css/ziaoh-theme.css?v=20261202-sico-story-order-172" />
-    <script src="./js/script.js?v=20261202-sico-story-order-172" defer></script>
+    <link rel="stylesheet" href="./css/ziaoh-theme.css?v=20261202-drawback-story-173" />
+    <script src="./js/script.js?v=20261202-drawback-story-173" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#work">Skip to work</a>
@@ -797,168 +797,136 @@
                 <p class="pr-story-aside">The product must prove<br />why it can be trusted.</p>
               </header>
 
-              <div class="pr-drawback-interaction">
-                <p class="pr-drawback-hint">
-                  <span>Interactive index</span>
-                  Hover or focus each issue to reveal the design response.
-                </p>
+              <div class="pr-drawback-story">
+                <article class="pr-drawback-story-item pr-drawback-story-item--featured">
+                  <header class="pr-drawback-story-heading">
+                    <span class="pr-drawback-story-number">01</span>
+                    <h4>Agent 能做事，却无法证明为什么可靠</h4>
+                  </header>
 
-                <div class="pr-drawback-list">
-                  <article class="pr-drawback-item">
-                    <button
-                      class="pr-drawback-toggle"
-                      type="button"
-                      aria-expanded="false"
-                      aria-controls="drawback-response-1"
-                    >
-                      <span class="pr-drawback-number">01</span>
-                      <span class="pr-drawback-title">Agent 能做事，但无法证明为什么可靠</span>
-                      <span class="pr-drawback-action" aria-hidden="true"></span>
-                    </button>
-                    <div class="pr-drawback-detail" id="drawback-response-1">
-                      <div>
-                        <div class="pr-drawback-detail-inner">
-                          <div class="pr-drawback-copy">
-                            <span>Observed issue / 观察问题</span>
-                            <p>
-                              大量产品展示的是成功结果，缺少完整执行轨迹、失败归因、环境快照、人工介入记录与重试前后对比，用户难以判断一次运行是否可信。
-                            </p>
-                          </div>
-                          <div class="pr-drawback-response">
-                            <span>SICO's response / 设计回应</span>
-                            <p>
-                              把执行轨迹、失败归因、环境快照和人工介入记录放到产品一级导航，让每一步为什么发生、如何修正以及结果是否可信都清晰可查。
-                            </p>
-                          </div>
-                        </div>
-                      </div>
+                  <div class="pr-drawback-story-body">
+                    <div class="pr-drawback-story-copy">
+                      <section>
+                        <h5>同类产品的共性问题</h5>
+                        <p>
+                          多数 Agent 产品重点展示最终结果：生成了什么、完成了什么，却缺少过程证据。用户无法确认系统用了什么数据、调用了什么工具、在哪一步做出判断，也不知道失败是否可复现。成功时看起来很强，一旦进入真实业务就难以审计。
+                        </p>
+                      </section>
+                      <section>
+                        <h5>SICO 的设计优点</h5>
+                        <p>
+                          SICO 把执行过程本身设计成可检查的对象，而不仅是一次性的聊天结果。它尝试将执行轨迹、失败归因、环境快照、人工介入记录和重试前后对比放进产品的一级信息结构。
+                        </p>
+                      </section>
                     </div>
-                  </article>
 
-                  <article class="pr-drawback-item">
-                    <button
-                      class="pr-drawback-toggle"
-                      type="button"
-                      aria-expanded="false"
-                      aria-controls="drawback-response-2"
-                    >
-                      <span class="pr-drawback-number">02</span>
-                      <span class="pr-drawback-title">人工纠正没有形成持续复利</span>
-                      <span class="pr-drawback-action" aria-hidden="true"></span>
-                    </button>
-                    <div class="pr-drawback-detail" id="drawback-response-2">
-                      <div>
-                        <div class="pr-drawback-detail-inner">
-                          <div class="pr-drawback-copy">
-                            <span>Observed issue / 观察问题</span>
-                            <p>许多 Agent 的失败处理流程是：失败 → 人工修正 → 重新执行 → 下一次再次失败。</p>
-                          </div>
-                          <div class="pr-drawback-response">
-                            <span>SICO's response / 设计回应</span>
-                            <p class="pr-response-flow">
-                              失败 → 归因 → Operator 纠正 → 经验提取 → 重新评估 → 发布能力更新，并持续复用经验。
-                            </p>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </article>
+                    <figure class="pr-drawback-story-ui">
+                      <img
+                        src="./assets/cases/login/01-execution-trace.png"
+                        alt="SICO Operation Center execution trace showing run timeline, failure evidence, recovery options and evidence snapshot"
+                        width="3200"
+                        height="2000"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <figcaption>Execution trace / 执行轨迹与证据快照</figcaption>
+                    </figure>
+                  </div>
+                </article>
 
-                  <article class="pr-drawback-item">
-                    <button
-                      class="pr-drawback-toggle"
-                      type="button"
-                      aria-expanded="false"
-                      aria-controls="drawback-response-3"
-                    >
-                      <span class="pr-drawback-number">03</span>
-                      <span class="pr-drawback-title">产品过度依赖聊天框</span>
-                      <span class="pr-drawback-action" aria-hidden="true"></span>
-                    </button>
-                    <div class="pr-drawback-detail" id="drawback-response-3">
-                      <div>
-                        <div class="pr-drawback-detail-inner">
-                          <div class="pr-drawback-copy">
-                            <span>Observed issue / 观察问题</span>
-                            <p>
-                              聊天适合表达意图，但不适合管理大量任务、比较多次运行结果、处理异常队列、查看版本演化或承担业务
-                              SLA。
-                            </p>
-                          </div>
-                          <div class="pr-drawback-response">
-                            <span>SICO's response / 设计回应</span>
-                            <p>
-                              以任务队列和数字员工管理为主要界面，让执行状态、异常处理与结果比较保持清晰可见；聊天仅作为表达意图的辅助入口。
-                            </p>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </article>
+                <article class="pr-drawback-story-item">
+                  <header class="pr-drawback-story-heading">
+                    <span class="pr-drawback-story-number">02</span>
+                    <h4>人工纠正没有形成持续复利</h4>
+                  </header>
 
-                  <article class="pr-drawback-item">
-                    <button
-                      class="pr-drawback-toggle"
-                      type="button"
-                      aria-expanded="false"
-                      aria-controls="drawback-response-4"
-                    >
-                      <span class="pr-drawback-number">04</span>
-                      <span class="pr-drawback-title">构建者强，运营者弱</span>
-                      <span class="pr-drawback-action" aria-hidden="true"></span>
-                    </button>
-                    <div class="pr-drawback-detail" id="drawback-response-4">
-                      <div>
-                        <div class="pr-drawback-detail-inner">
-                          <div class="pr-drawback-copy">
-                            <span>Observed issue / 观察问题</span>
-                            <p>
-                              多数平台首先服务 Developer，但真正决定企业持续采用的是 Operator 与
-                              Employer。缺少面向 Operator 的产品层，会让工具在完成开发演示后难以被长期运营。
-                            </p>
-                          </div>
-                          <div class="pr-drawback-response">
-                            <span>SICO's response / 设计回应</span>
-                            <p>
-                              把任务分配、异常处理、经验管理与交付审核纳入核心产品流程，让 Operator 能在同一工作界面持续运营、复盘和迭代，并形成稳定的交付闭环。
-                            </p>
-                          </div>
-                        </div>
-                      </div>
+                  <div class="pr-drawback-story-body">
+                    <div class="pr-drawback-story-copy">
+                      <section>
+                        <h5>同类产品的共性问题</h5>
+                        <p>许多 Agent 的失败处理流程是：失败 → 人工修正 → 重新执行 → 下一次再次失败。</p>
+                      </section>
+                      <section>
+                        <h5>SICO 的设计优点</h5>
+                        <p>
+                          失败 → 归因 → Operator 纠正 → 经验提取 → 重新评估 → 发布能力更新，并持续复用经验。
+                        </p>
+                      </section>
                     </div>
-                  </article>
+                  </div>
+                </article>
 
-                  <article class="pr-drawback-item">
-                    <button
-                      class="pr-drawback-toggle"
-                      type="button"
-                      aria-expanded="false"
-                      aria-controls="drawback-response-5"
-                    >
-                      <span class="pr-drawback-number">05</span>
-                      <span class="pr-drawback-title">缺少业务价值闭环</span>
-                      <span class="pr-drawback-action" aria-hidden="true"></span>
-                    </button>
-                    <div class="pr-drawback-detail" id="drawback-response-5">
-                      <div>
-                        <div class="pr-drawback-detail-inner">
-                          <div class="pr-drawback-copy">
-                            <span>Observed issue / 观察问题</span>
-                            <p>
-                              很多产品展示 Token、步骤和运行次数，却没有回答：节省了多少人工时间、单位成本下降多少、人工介入率是否持续下降、质量是否稳定，以及是否值得扩大部署。
-                            </p>
-                          </div>
-                          <div class="pr-drawback-response">
-                            <span>SICO's response / 设计回应</span>
-                            <p>
-                              用节省时间、单位成本、人工介入率与质量稳定性，构成可追踪的价值闭环；让每一次任务执行、人工修正与能力更新，都能转化为可验证的业务结果与可复用经验。
-                            </p>
-                          </div>
-                        </div>
-                      </div>
+                <article class="pr-drawback-story-item">
+                  <header class="pr-drawback-story-heading">
+                    <span class="pr-drawback-story-number">03</span>
+                    <h4>产品过度依赖聊天框</h4>
+                  </header>
+
+                  <div class="pr-drawback-story-body">
+                    <div class="pr-drawback-story-copy">
+                      <section>
+                        <h5>同类产品的共性问题</h5>
+                        <p>
+                          聊天适合表达意图，但不适合管理大量任务、比较多次运行结果、处理异常队列、查看版本演化或承担业务 SLA。
+                        </p>
+                      </section>
+                      <section>
+                        <h5>SICO 的设计优点</h5>
+                        <p>
+                          以任务队列和数字员工管理为主要界面，让执行状态、异常处理与结果比较保持清晰可见；聊天仅作为表达意图的辅助入口。
+                        </p>
+                      </section>
                     </div>
-                  </article>
-                </div>
+                  </div>
+                </article>
+
+                <article class="pr-drawback-story-item">
+                  <header class="pr-drawback-story-heading">
+                    <span class="pr-drawback-story-number">04</span>
+                    <h4>构建者强，运营者弱</h4>
+                  </header>
+
+                  <div class="pr-drawback-story-body">
+                    <div class="pr-drawback-story-copy">
+                      <section>
+                        <h5>同类产品的共性问题</h5>
+                        <p>
+                          多数平台首先服务 Developer，但真正决定企业持续采用的是 Operator 与 Employer。缺少面向 Operator 的产品层，会让工具在完成开发演示后难以被长期运营。
+                        </p>
+                      </section>
+                      <section>
+                        <h5>SICO 的设计优点</h5>
+                        <p>
+                          把任务分配、异常处理、经验管理与交付审核纳入核心产品流程，让 Operator 能在同一工作界面持续运营、复盘和迭代，并形成稳定的交付闭环。
+                        </p>
+                      </section>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="pr-drawback-story-item">
+                  <header class="pr-drawback-story-heading">
+                    <span class="pr-drawback-story-number">05</span>
+                    <h4>缺少业务价值闭环</h4>
+                  </header>
+
+                  <div class="pr-drawback-story-body">
+                    <div class="pr-drawback-story-copy">
+                      <section>
+                        <h5>同类产品的共性问题</h5>
+                        <p>
+                          很多产品展示 Token、步骤和运行次数，却没有回答：节省了多少人工时间、单位成本下降多少、人工介入率是否持续下降、质量是否稳定，以及是否值得扩大部署。
+                        </p>
+                      </section>
+                      <section>
+                        <h5>SICO 的设计优点</h5>
+                        <p>
+                          用节省时间、单位成本、人工介入率与质量稳定性，构成可追踪的价值闭环；让每一次任务执行、人工修正与能力更新，都能转化为可验证的业务结果与可复用经验。
+                        </p>
+                      </section>
+                    </div>
+                  </div>
+                </article>
               </div>
             </article>
 

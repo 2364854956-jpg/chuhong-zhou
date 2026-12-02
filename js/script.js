@@ -1522,30 +1522,6 @@ dialog.querySelectorAll("[data-viewer-direction]").forEach((button) => {
   button.addEventListener("click", () => moveProject(Number(button.dataset.viewerDirection)));
 });
 
-const drawbackItems = [...dialog.querySelectorAll(".pr-drawback-item")];
-
-drawbackItems.forEach((item) => {
-  const toggle = item.querySelector(".pr-drawback-toggle");
-
-  item.addEventListener("mouseenter", () => toggle.setAttribute("aria-expanded", "true"));
-  item.addEventListener("mouseleave", () => {
-    if (!item.classList.contains("is-open")) toggle.setAttribute("aria-expanded", "false");
-  });
-  toggle.addEventListener("focus", () => toggle.setAttribute("aria-expanded", "true"));
-  toggle.addEventListener("blur", () => {
-    if (!item.classList.contains("is-open")) toggle.setAttribute("aria-expanded", "false");
-  });
-  toggle.addEventListener("click", () => {
-    const isOpen = !item.classList.contains("is-open");
-    drawbackItems.forEach((otherItem) => {
-      otherItem.classList.remove("is-open");
-      otherItem.querySelector(".pr-drawback-toggle").setAttribute("aria-expanded", "false");
-    });
-    item.classList.toggle("is-open", isOpen);
-    toggle.setAttribute("aria-expanded", String(isOpen));
-  });
-});
-
 document.body.dataset.mode = "focus";
 document.body.classList.remove("soundroom-on");
 
