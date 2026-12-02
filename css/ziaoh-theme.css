@@ -5593,7 +5593,7 @@ body.soundroom-on .intro h1 span {
 
 .pr-system-pipeline {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 22px;
   margin-top: 36px;
 }

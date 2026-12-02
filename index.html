@@ -22,8 +22,8 @@
     <link rel="preload" as="image" type="image/avif" href="./assets/covers/tal-education.avif" />
     <link rel="preload" as="image" type="image/avif" href="./assets/covers/zuoyebang.avif" />
     <link rel="stylesheet" href="./css/styles.css?v=20261120-feedback-deck-layout-2" />
-    <link rel="stylesheet" href="./css/ziaoh-theme.css?v=20261202-system-copy-146" />
-    <script src="./js/script.js?v=20261202-system-copy-146" defer></script>
+    <link rel="stylesheet" href="./css/ziaoh-theme.css?v=20261202-system-steps-147" />
+    <script src="./js/script.js?v=20261202-system-steps-147" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#work">Skip to work</a>
@@ -1154,23 +1154,24 @@
               <div class="pr-system-pipeline" aria-label="AI-assisted component library workflow">
                 <div class="pr-system-step">
                   <span>01 / Audit</span>
-                  <strong>提取变量与组件</strong>
-                  <p>从 Figma 中识别 token、组件与状态，建立统一语义。</p>
+                  <strong>创建设计规范</strong>
+                  <p>
+                    在项目开始前，创建设计文件，这将指导 AI 生成所有 UI
+                    代码。最快的方式是找参考，或在 GitHub 上寻找公开的 Skill，提炼出一套前端设计规范。
+                  </p>
                 </div>
                 <div class="pr-system-step">
                   <span>02 / Generate</span>
-                  <strong>补齐变体与边界</strong>
-                  <p>用 AI 生成缺失状态，再人工校对视觉与交互规则。</p>
+                  <strong>用代码强制执行</strong>
+                  <p>
+                    把文件中定义的颜色、字体、间距等转换为 CSS 变量，让 AI
+                    生成时可直接引用，保证统一；同时明确告诉 AI 使用指定的 UI 库或架构。
+                  </p>
                 </div>
                 <div class="pr-system-step">
                   <span>03 / Connect</span>
-                  <strong>通过 MCP 映射代码</strong>
-                  <p>把设计节点、组件属性和生产实现建立可追踪连接。</p>
-                </div>
-                <div class="pr-system-step">
-                  <span>04 / Validate</span>
-                  <strong>验证后发布复用</strong>
-                  <p>检查语义、可访问性与代码一致性，再沉淀为团队资产。</p>
+                  <strong>提交给 AI 工具</strong>
+                  <p>常用 AI 工具包括 Codex、Vibe Coding、VS Code 等。</p>
                 </div>
               </div>
 
