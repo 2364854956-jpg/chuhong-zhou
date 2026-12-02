@@ -474,6 +474,9 @@ const initSicoGlobe = () => {
   const globeConfig = {
     bumpScale: 0.035,
     autoRotateSpeed: 0.00052,
+    rotateSpeed: 0.4,
+    dampingFactor: 0.9,
+    maxPitch: 1.05,
   };
 
   const fallbackImage = sicoGlobeViewport.querySelector("[data-globe-fallback]");
@@ -656,11 +659,9 @@ const initSicoGlobe = () => {
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let isVisible = false;
   let isDragging = false;
-  let isHovering = false;
   let previousPointerX = 0;
   let previousPointerY = 0;
-  let spinVelocity = 0;
-  const tilt = { x: 0, y: 0 };
+  const rotationVelocity = { x: 0, y: 0 };
 
   const resizeGlobe = () => {
     const size = sicoGlobeViewport.clientWidth;
@@ -683,38 +684,32 @@ const initSicoGlobe = () => {
   visibilityObserver.observe(sicoGlobeViewport);
 
   sicoGlobeViewport.addEventListener("pointerenter", (event) => {
-    isHovering = true;
     previousPointerX = event.clientX;
     previousPointerY = event.clientY;
-  });
-  sicoGlobeViewport.addEventListener("pointerleave", () => {
-    isHovering = false;
-    if (!isDragging) tilt.x = 0;
-    tilt.y = 0;
   });
   sicoGlobeViewport.addEventListener("pointermove", (event) => {
     const deltaX = event.clientX - previousPointerX;
     const deltaY = event.clientY - previousPointerY;
+    const viewportSize = Math.max(1, sicoGlobeViewport.clientWidth);
+    const rotationScale =
+      (Math.PI * 2 * globeConfig.rotateSpeed) / viewportSize;
 
     if (isDragging) {
-      globePivot.rotation.y += deltaX * 0.007;
-      globePivot.rotation.x = THREE.MathUtils.clamp(
-        globePivot.rotation.x + deltaY * 0.004,
-        -0.72,
-        0.72
+      rotationVelocity.y = THREE.MathUtils.clamp(
+        rotationVelocity.y + deltaX * rotationScale,
+        -0.34,
+        0.34
       );
-      tilt.x = THREE.MathUtils.clamp(tilt.x - deltaY * 0.004, -0.24, 0.24);
-      tilt.y = THREE.MathUtils.clamp(tilt.y + deltaX * 0.004, -0.28, 0.28);
-      spinVelocity = deltaX * 0.0009;
+      rotationVelocity.x = THREE.MathUtils.clamp(
+        rotationVelocity.x + deltaY * rotationScale,
+        -0.24,
+        0.24
+      );
       previousPointerX = event.clientX;
       previousPointerY = event.clientY;
       return;
     }
 
-    globePivot.rotation.y += deltaX * 0.0034;
-    tilt.x = THREE.MathUtils.clamp(tilt.x - deltaY * 0.0024, -0.34, 0.34);
-    tilt.y = THREE.MathUtils.clamp(tilt.y + deltaX * 0.0021, -0.5, 0.5);
-    spinVelocity = deltaX * 0.00032;
     previousPointerX = event.clientX;
     previousPointerY = event.clientY;
   });
@@ -723,6 +718,8 @@ const initSicoGlobe = () => {
     isDragging = true;
     previousPointerX = event.clientX;
     previousPointerY = event.clientY;
+    rotationVelocity.x = 0;
+    rotationVelocity.y = 0;
     sicoGlobeViewport.classList.add("is-dragging");
     sicoGlobeViewport.setPointerCapture(event.pointerId);
   });
@@ -741,12 +738,20 @@ const initSicoGlobe = () => {
     if (event.key === "ArrowLeft") globePivot.rotation.y -= step;
     else if (event.key === "ArrowRight") globePivot.rotation.y += step;
     else if (event.key === "ArrowUp") {
-      globePivot.rotation.x = Math.max(globePivot.rotation.x - step, -0.72);
+      globePivot.rotation.x = Math.max(
+        globePivot.rotation.x - step,
+        -globeConfig.maxPitch
+      );
     } else if (event.key === "ArrowDown") {
-      globePivot.rotation.x = Math.min(globePivot.rotation.x + step, 0.72);
+      globePivot.rotation.x = Math.min(
+        globePivot.rotation.x + step,
+        globeConfig.maxPitch
+      );
     } else {
       return;
     }
+    rotationVelocity.x = 0;
+    rotationVelocity.y = 0;
     event.preventDefault();
   });
 
@@ -758,14 +763,18 @@ const initSicoGlobe = () => {
   const animateGlobe = (time) => {
     if (isVisible && !document.hidden) {
       if (!isDragging) {
-        globePivot.rotation.y +=
-          (reducedMotion ? 0 : globeConfig.autoRotateSpeed) + spinVelocity;
+        globePivot.rotation.y += reducedMotion ? 0 : globeConfig.autoRotateSpeed;
         clouds.rotation.y += reducedMotion ? 0 : 0.00065;
-        spinVelocity *= 0.94;
       }
 
-      root.rotation.x += ((isHovering ? tilt.x : 0) - root.rotation.x) * 0.07;
-      root.rotation.y += ((isHovering ? tilt.y : 0) - root.rotation.y) * 0.07;
+      globePivot.rotation.y += rotationVelocity.y;
+      globePivot.rotation.x = THREE.MathUtils.clamp(
+        globePivot.rotation.x + rotationVelocity.x,
+        -globeConfig.maxPitch,
+        globeConfig.maxPitch
+      );
+      rotationVelocity.x *= globeConfig.dampingFactor;
+      rotationVelocity.y *= globeConfig.dampingFactor;
 
       markers.forEach((item) => {
         const pulse = 0.068 + Math.sin(time * 0.0024 + item.marker.userData.phase) * 0.008;

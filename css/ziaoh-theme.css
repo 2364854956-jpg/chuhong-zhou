@@ -683,7 +683,7 @@ main {
   aspect-ratio: 1;
   border-radius: 50%;
   cursor: grab;
-  touch-action: pan-y;
+  touch-action: none;
 }
 
 .pr-globe-viewport:focus-visible {
@@ -720,11 +720,6 @@ main {
 
 .pr-globe-viewport[data-globe-ready="true"] canvas {
   opacity: 1;
-}
-
-.pr-globe-viewport:hover canvas {
-  filter: saturate(1.06) contrast(1.025);
-  transform: scale(1.012);
 }
 
 .pr-globe-fallback {
@@ -808,7 +803,10 @@ main {
 }
 
 .pr-globe-avatar:hover .pr-globe-avatar-frame {
-  transform: scale(1.04);
+  transform: scale(1.16);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.92),
+    0 0 0 4px rgba(255, 255, 255, 0.16);
 }
 
 .pr-globe-avatar.is-active {
