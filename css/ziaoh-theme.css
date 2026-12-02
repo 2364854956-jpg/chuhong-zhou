@@ -10186,6 +10186,7 @@ body.soundroom-on .intro h1 span {
 }
 
 .case-dialog .pr-drawback-detail-inner {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: stretch;
   gap: 16px;
   padding: 4px 4px 24px 58px;
@@ -10425,6 +10426,10 @@ body.soundroom-on .intro h1 span {
     min-height: 0;
     padding: 18px 16px 20px;
     border-radius: 16px;
+  }
+
+  .case-dialog .pr-drawback-desktop-break {
+    display: none;
   }
 
   .case-dialog .pr-compare-list {
