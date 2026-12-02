@@ -10246,11 +10246,9 @@ body.soundroom-on .intro h1 span {
   opacity: 0.48;
 }
 
-@media (min-width: 761px) {
-  .case-dialog .pr-drawback-copy p,
-  .case-dialog .pr-drawback-response p {
-    text-wrap: balance;
-  }
+.case-dialog .pr-drawback-copy p,
+.case-dialog .pr-drawback-response p {
+  text-wrap: pretty;
 }
 
 .case-dialog .pr-compare-list {
