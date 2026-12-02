@@ -194,12 +194,12 @@ const questionBubbles = [...dialog.querySelectorAll(".pr-question-bubble")];
 const audienceGrid = dialog.querySelector("[data-audience-grid]");
 const audienceCards = [...dialog.querySelectorAll(".pr-audience-card")];
 const sicoAudienceSection = dialog.querySelector(".pr-story-audience");
-const sicoDrawbacksSection = dialog.querySelector(".pr-story-drawbacks");
+const sicoCompetitorsSection = dialog.querySelector(".pr-story-competitors");
 let sicoGlobeInitialized = false;
 let sicoGlobeFallbackInitialized = false;
 
-if (sicoAudienceSection && sicoDrawbacksSection) {
-  sicoDrawbacksSection.insertAdjacentElement("afterend", sicoAudienceSection);
+if (sicoAudienceSection && sicoCompetitorsSection) {
+  sicoCompetitorsSection.insertAdjacentElement("beforebegin", sicoAudienceSection);
 }
 
 const renderProject = (key) => {
