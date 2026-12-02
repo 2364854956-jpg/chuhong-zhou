@@ -10428,10 +10428,6 @@ body.soundroom-on .intro h1 span {
     border-radius: 16px;
   }
 
-  .case-dialog .pr-drawback-desktop-break {
-    display: none;
-  }
-
   .case-dialog .pr-compare-list {
     row-gap: 36px;
   }
