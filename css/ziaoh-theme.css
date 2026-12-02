@@ -10152,14 +10152,16 @@ body.soundroom-on .intro h1 span {
 }
 
 .case-dialog .pr-drawback-title {
+  color: #161618;
   font-size: 17px;
   line-height: 1.55;
+  letter-spacing: normal;
 }
 
 .case-dialog .pr-drawback-item:hover .pr-drawback-title,
 .case-dialog .pr-drawback-item:has(.pr-drawback-toggle:focus-visible) .pr-drawback-title,
 .case-dialog .pr-drawback-item.is-open .pr-drawback-title {
-  color: var(--case-title-blue);
+  color: #161618;
 }
 
 .case-dialog .pr-drawback-detail-inner {
@@ -10422,9 +10424,9 @@ body.soundroom-on .intro h1 span {
 }
 
 .case-dialog .pr-system-step::before {
-  top: 22px;
+  top: 11px;
   right: -36px;
-  left: 52px;
+  left: 27px;
   width: auto;
   height: 1px;
   border-radius: 0;
@@ -10444,15 +10446,15 @@ body.soundroom-on .intro h1 span {
   position: relative;
   z-index: 2;
   display: grid;
-  width: 44px;
-  height: 44px;
-  margin-bottom: 18px;
+  width: 22px;
+  height: 22px;
+  margin-bottom: 14px;
   border-radius: 50%;
-  color: #8090b9;
-  background: #eef1f8;
+  color: #969aa5;
+  background: #f1f2f5;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 4px 12px rgba(55, 76, 120, 0.06);
+    0 2px 8px rgba(55, 56, 63, 0.045);
   place-items: center;
   transition:
     color 0.35s ease,
@@ -10462,8 +10464,8 @@ body.soundroom-on .intro h1 span {
 }
 
 .case-dialog .pr-system-step-icon svg {
-  width: 21px;
-  height: 21px;
+  width: 11px;
+  height: 11px;
   fill: none;
   stroke: currentColor;
   stroke-linecap: round;
@@ -10471,31 +10473,23 @@ body.soundroom-on .intro h1 span {
   stroke-width: 1.6;
 }
 
-.case-dialog .pr-system-step:first-child .pr-system-step-icon {
-  color: #3f67ad;
-  background: #e8eefc;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.92),
-    0 6px 16px rgba(55, 91, 171, 0.11);
-}
-
 .case-dialog .pr-system-step:hover .pr-system-step-icon {
   color: #ffffff;
-  background: linear-gradient(150deg, #5277c2, #355c9f);
+  background: linear-gradient(150deg, #817bdc, #615bb7);
   box-shadow:
-    0 8px 20px rgba(55, 91, 171, 0.22),
+    0 5px 14px rgba(102, 96, 186, 0.22),
     inset 0 1px 0 rgba(255, 255, 255, 0.24);
-  transform: translateY(-2px) scale(1.04);
+  transform: translateY(-1px) scale(1.06);
 }
 
 .case-dialog .pr-system-step:not(:last-child)::after {
-  top: 19px;
-  left: 52px;
+  top: 8px;
+  left: 27px;
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #5277c2;
-  box-shadow: 0 0 0 5px rgba(82, 119, 194, 0.13);
+  background: #6b65c4;
+  box-shadow: 0 0 0 5px rgba(107, 101, 196, 0.13);
   content: "";
   opacity: 0;
   pointer-events: none;
@@ -10505,17 +10499,9 @@ body.soundroom-on .intro h1 span {
 .case-dialog .pr-system-step:not(:last-child):hover::before {
   background: repeating-linear-gradient(
     90deg,
-    rgba(82, 119, 194, 0.55) 0 5px,
+    rgba(105, 102, 188, 0.58) 0 5px,
     transparent 5px 10px
   );
-}
-
-.case-dialog .pr-system-step:hover + .pr-system-step .pr-system-step-icon {
-  color: #5277c2;
-  background: #edf2fd;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.92),
-    0 6px 16px rgba(55, 91, 171, 0.1);
 }
 
 .case-dialog .pr-system-step:not(:last-child):hover::after {
@@ -10524,7 +10510,7 @@ body.soundroom-on .intro h1 span {
 
 @keyframes system-step-travel {
   0% {
-    left: 52px;
+    left: 27px;
     opacity: 0;
   }
 
@@ -10545,19 +10531,24 @@ body.soundroom-on .intro h1 span {
 
 .case-dialog .pr-system-step strong {
   margin-bottom: 10px;
+  color: #8c8c88;
   font-size: 17px;
   line-height: 1.55;
   transition: color 0.3s ease;
 }
 
 .case-dialog .pr-system-step p {
-  color: #70706b;
+  color: #969691;
   font-size: 14px;
   line-height: 1.6;
 }
 
 .case-dialog .pr-system-step:hover strong {
-  color: #1f4385;
+  color: #6966bc;
+}
+
+.case-dialog .pr-system-step:hover p {
+  color: #6966bc;
 }
 
 @media (max-width: 860px) {
