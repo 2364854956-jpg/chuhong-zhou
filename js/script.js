@@ -1462,66 +1462,6 @@ compareSliders.forEach((frame) => {
   renderPosition();
 });
 
-const logoSteps = [...dialog.querySelectorAll(".pr-logo-step")];
-const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
-const reduceLogoMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-logoSteps.forEach((step) => {
-  let lastPointerType = "";
-
-  const resetTilt = () => {
-    step.style.setProperty("--tilt-x", "0deg");
-    step.style.setProperty("--tilt-y", "0deg");
-  };
-
-  const syncPressedState = () => {
-    step.setAttribute("aria-pressed", String(step.classList.contains("is-flipped")));
-  };
-
-  step.addEventListener("pointerdown", (event) => {
-    lastPointerType = event.pointerType;
-  });
-
-  step.addEventListener("pointerenter", () => {
-    if (finePointer.matches) step.setAttribute("aria-pressed", "true");
-  });
-
-  step.addEventListener("pointerleave", () => {
-    resetTilt();
-    if (!step.classList.contains("is-flipped")) {
-      step.setAttribute("aria-pressed", "false");
-    }
-  });
-
-  step.addEventListener("pointermove", (event) => {
-    if (!finePointer.matches || reduceLogoMotion.matches) return;
-    const bounds = step.getBoundingClientRect();
-    if (!bounds.width || !bounds.height) return;
-    const x = (event.clientX - bounds.left) / bounds.width;
-    const y = (event.clientY - bounds.top) / bounds.height;
-    step.style.setProperty("--tilt-x", `${((0.5 - y) * 7).toFixed(2)}deg`);
-    step.style.setProperty("--tilt-y", `${((x - 0.5) * 8).toFixed(2)}deg`);
-  });
-
-  step.addEventListener("focus", () => {
-    if (step.matches(":focus-visible")) step.setAttribute("aria-pressed", "true");
-  });
-
-  step.addEventListener("blur", () => {
-    resetTilt();
-    syncPressedState();
-  });
-
-  step.addEventListener("click", (event) => {
-    const isKeyboardActivation = event.detail === 0;
-    const isTouchActivation = lastPointerType === "touch" || lastPointerType === "pen";
-    if (!isTouchActivation && !isKeyboardActivation) return;
-    step.classList.toggle("is-flipped");
-    resetTilt();
-    syncPressedState();
-  });
-});
-
 const closeProject = () => {
   if (!dialog.open) return;
   dialog.close();

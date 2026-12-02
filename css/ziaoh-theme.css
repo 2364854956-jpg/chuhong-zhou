@@ -8479,6 +8479,25 @@ body.soundroom-on .intro h1 span {
   }
 }
 
+.pr-logo-process-static {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin: clamp(36px, 5vw, 62px) 0 0;
+  padding: 0;
+  overflow: visible;
+  background: transparent;
+}
+
+.pr-logo-process-static img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 1429 / 584;
+  object-fit: contain;
+}
+
 .pr-logo-process {
   display: grid;
   min-width: 0;
@@ -8874,6 +8893,10 @@ body.soundroom-on .intro h1 span {
   .pr-logo-flip-hint span::after {
     font-size: 9px;
     content: "Tap to reveal";
+  }
+
+  .pr-logo-process-static {
+    margin-top: 26px;
   }
 
   .pr-logo-process {
