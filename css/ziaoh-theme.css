@@ -9054,6 +9054,128 @@ body.soundroom-on .intro h1 span {
   text-wrap: pretty;
 }
 
+.pr-login-insights {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0 0 clamp(36px, 5vw, 56px);
+  border-top: 1px solid rgba(26, 26, 26, 0.1);
+}
+
+.pr-login-insights article {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding: 20px 22px 22px;
+  border-left: 1px solid rgba(26, 26, 26, 0.1);
+  text-align: left;
+}
+
+.pr-login-insights article:first-child {
+  border-left: 0;
+}
+
+.pr-login-insight-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  color: var(--type-faint);
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  line-height: 1.3;
+}
+
+.pr-login-insight-mark {
+  display: block;
+  width: 17px;
+  height: 1px;
+  margin: 12px 0 15px;
+  background: var(--case-title-blue);
+}
+
+.pr-login-insights h5 {
+  margin: 0;
+  color: #262624;
+  font-family: var(--sans);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.35;
+}
+
+.pr-login-insight-en {
+  margin-top: 4px;
+  color: #aaa9a4;
+  font-size: 8px;
+  letter-spacing: 0.1em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.pr-login-insights article > p {
+  margin: 14px 0 0;
+  color: #777772;
+  font-family: var(--serif);
+  font-size: 12.5px;
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+
+.pr-login-insight-detail {
+  margin: 20px 0 0;
+}
+
+.pr-login-insight-detail dt {
+  color: #aaa9a4;
+  font-size: 9px;
+  line-height: 1.4;
+}
+
+.pr-login-insight-detail dd {
+  margin: 5px 0 0;
+  color: #777772;
+  font-family: var(--serif);
+  font-size: 11px;
+  line-height: 1.65;
+}
+
+.pr-login-insight-outcome {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-top: auto !important;
+  padding-top: 18px;
+  border-top: 1px solid rgba(26, 26, 26, 0.09);
+  color: #777772 !important;
+  font-family: var(--sans) !important;
+  font-size: 10px !important;
+  line-height: 1.5 !important;
+}
+
+.pr-login-insight-outcome span {
+  color: #aaa9a4;
+}
+
+.pr-login-insight-outcome strong {
+  color: #4c4c49;
+  font-weight: 600;
+}
+
+@media (max-width: 1100px) {
+  .pr-login-insights {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 32px;
+  }
+
+  .pr-login-insights article,
+  .pr-login-insights article:first-child {
+    padding: 20px 0;
+    border-right: 0;
+    border-bottom: 1px solid rgba(26, 26, 26, 0.09);
+    border-left: 0;
+  }
+}
+
 .pr-macbook-react-root {
   width: 100%;
   min-width: 0;
@@ -9405,6 +9527,32 @@ body.soundroom-on .intro h1 span {
   .pr-login-heading > p {
     max-width: 100%;
     text-align: left;
+  }
+
+  .pr-login-insights {
+    grid-template-columns: 1fr;
+    margin-bottom: 30px;
+  }
+
+  .pr-login-insights article,
+  .pr-login-insights article:first-child,
+  .pr-login-insights article:last-child {
+    padding: 20px 0;
+    border-right: 0;
+    border-bottom: 1px solid rgba(26, 26, 26, 0.09);
+    border-left: 0;
+  }
+
+  .pr-login-insights h5 {
+    font-size: 16px;
+  }
+
+  .pr-login-insights article > p {
+    font-size: 12px;
+  }
+
+  .pr-login-insight-outcome {
+    margin-top: 18px !important;
   }
 
   .pr-login-analysis {
