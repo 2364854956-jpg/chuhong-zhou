@@ -1566,6 +1566,10 @@ const startVibe = async () => {
   if (!vibeAudio || !vibeAudio.paused) return;
 
   try {
+    if (!vibeAudio.getAttribute("src") && vibeAudio.dataset.src) {
+      vibeAudio.src = vibeAudio.dataset.src;
+      vibeAudio.load();
+    }
     vibeAudio.volume = 0.65;
     await vibeAudio.play();
   } catch {

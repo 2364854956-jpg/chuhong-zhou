@@ -23,7 +23,7 @@
     <link rel="preload" as="image" type="image/avif" href="./assets/covers/zuoyebang.avif" />
     <link rel="stylesheet" href="./css/styles.css?v=20261120-feedback-deck-layout-2" />
     <link rel="stylesheet" href="./css/ziaoh-theme.css?v=20261203-copilot-showcase-left-align-216" />
-    <script src="./js/script.js?v=20261203-copilot-showcase-left-align-216" defer></script>
+    <script src="./js/script.js?v=20261225-performance-217" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#work">Skip to work</a>
@@ -54,8 +54,8 @@
       <div class="vibe-wrap">
         <audio
           id="vibe-audio"
-          src="./assets/audio/jeff-li-cuckoo-waltz.mp3"
-          preload="metadata"
+          data-src="./assets/audio/jeff-li-cuckoo-waltz.mp3"
+          preload="none"
           loop
           hidden
         ></audio>
@@ -190,6 +190,7 @@
                     width="720"
                     height="720"
                     loading="lazy"
+                    decoding="async"
                   />
                 </picture>
               </span>
@@ -225,6 +226,7 @@
                     width="720"
                     height="720"
                     loading="lazy"
+                    decoding="async"
                   />
                 </picture>
               </span>
@@ -260,6 +262,7 @@
                     width="720"
                     height="720"
                     loading="lazy"
+                    decoding="async"
                   />
                 </picture>
               </span>
@@ -295,6 +298,7 @@
                     width="720"
                     height="720"
                     loading="lazy"
+                    decoding="async"
                   />
                 </picture>
               </span>
@@ -328,6 +332,7 @@
                   alt="Portrait of Chuhong Zhou"
                   width="410"
                   height="575"
+                  decoding="async"
                 />
                 <span class="screen-glare" aria-hidden="true"></span>
               </div>
@@ -457,7 +462,7 @@
 
         <main class="pr-main">
           <section class="pr-hero">
-            <img class="pr-hero-img" data-field="hero" alt="" width="1800" height="900" />
+            <img class="pr-hero-img" data-field="hero" alt="" width="1800" height="900" decoding="async" />
           </section>
 
           <section class="pr-sico-story" data-sico-story aria-label="SICO.ai project story">
@@ -1137,6 +1142,7 @@
                         width="2252"
                         height="1292"
                         loading="lazy"
+                        decoding="async"
                       />
                     </figure>
 
@@ -1151,6 +1157,7 @@
                         width="2252"
                         height="1292"
                         loading="lazy"
+                        decoding="async"
                       />
                     </figure>
 
@@ -1165,6 +1172,7 @@
                         width="2252"
                         height="1292"
                         loading="lazy"
+                        decoding="async"
                       />
                     </figure>
 
@@ -1179,6 +1187,7 @@
                         width="2252"
                         height="1292"
                         loading="lazy"
+                        decoding="async"
                       />
                     </figure>
 
@@ -1193,6 +1202,7 @@
                         width="2252"
                         height="1292"
                         loading="lazy"
+                        decoding="async"
                       />
                     </figure>
 
@@ -1207,6 +1217,7 @@
                         width="2252"
                         height="1292"
                         loading="lazy"
+                        decoding="async"
                       />
                     </figure>
                   </div>
@@ -1279,6 +1290,7 @@
                         width="1303"
                         height="819"
                         loading="lazy"
+                        decoding="async"
                       />
                       <div class="pr-compare-before-layer" aria-hidden="true">
                         <img
@@ -1288,6 +1300,7 @@
                           width="1303"
                           height="819"
                           loading="lazy"
+                          decoding="async"
                         />
                       </div>
                       <span class="pr-compare-label is-before">Before</span>
@@ -1330,6 +1343,7 @@
                         width="1303"
                         height="819"
                         loading="lazy"
+                        decoding="async"
                       />
                       <div class="pr-compare-before-layer" aria-hidden="true">
                         <img
@@ -1339,6 +1353,7 @@
                           width="1303"
                           height="819"
                           loading="lazy"
+                          decoding="async"
                         />
                       </div>
                       <span class="pr-compare-label is-before">Before</span>
@@ -2052,9 +2067,9 @@
                       <span class="is-running">Running</span>
                     </div>
                     <div class="pr-avatar-stack" aria-label="Team avatars">
-                      <img src="./assets/target-users/user-a-full.png" alt="" />
-                      <img src="./assets/target-users/user-b-full.png" alt="" />
-                      <img src="./assets/target-users/user-c-full.png" alt="" />
+                      <img src="./assets/target-users/user-a-full.png" alt="" loading="lazy" decoding="async" />
+                      <img src="./assets/target-users/user-b-full.png" alt="" loading="lazy" decoding="async" />
+                      <img src="./assets/target-users/user-c-full.png" alt="" loading="lazy" decoding="async" />
                       <span>+8</span>
                     </div>
                   </article>
@@ -2072,7 +2087,7 @@
                         <b><i></i>Running</b>
                       </div>
                       <div class="pr-worker-card-main">
-                        <img src="./assets/target-users/user-a-full.png" alt="" />
+                        <img src="./assets/target-users/user-a-full.png" alt="" loading="lazy" decoding="async" />
                         <div>
                           <small>Research & synthesis</small>
                           <strong>Competitor onboarding</strong>
